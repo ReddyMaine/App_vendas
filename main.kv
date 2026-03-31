@@ -1,0 +1,47 @@
+#:include kv/homepage.kv
+#:include kv/ajustespage.kv
+#:include kv/listarvendaspage.kv
+#:include kv/fotoperfilpage.kv
+#:include kv/addvendaspage.kv
+#:include kv/listarvendedorespage.kv
+#:include kv/addvendedorespage.kv
+
+#:import utils kivy.utils
+FloatLayout:
+    canvas:
+        Rectangle:
+            size: self.size
+            pos: self.pos
+            source: "icones/bgorgr.jpg"
+
+    Image:
+        pos_hint: {"right": 1, "top": 0.9}
+        size_hint: 1, 0.2
+        source: "icones/logo.png"
+        id: foto_perfil
+
+    ScreenManager:
+        pos_hint: {"right": 1, "top": 0.7}
+        size_hint: 1, 0.7
+        id: screen_manager
+        HomePage:
+            name: "homepage"
+            id: homepage
+        AjustesPage:
+            name: "ajustespage"
+            id: ajustespage
+        AddVendasPage:
+            name: "addvendaspage"
+            id: addvendaspage
+        AddVendedoresPage:
+            name: "addvendedorespage"
+            id: addvendedorespage
+        ListarVendasPage:
+            name: "listarvendaspage"
+            id: listarvendaspage
+        ListarVendedoresPage:
+            name: "listarvendedorespage"
+            id: listarvendedorespage
+        FotoPerfilPage:
+            name: "fotoperfilpage"
+            id: fotoperfilpage

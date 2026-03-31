@@ -1,0 +1,52 @@
+<HomePage>:
+    FloatLayout:
+
+        Label:
+            canvas.before:
+                Color:
+                    rgb: utils.get_color_from_hex("#F0A010")
+                Rectangle:
+                    size: self.size
+                    pos: self.pos
+            pos_hint: {"right": 0.85, "top": 0.95}
+            size_hint: 0.7, 0.1
+            bold: True
+            text: "Total de Vendas:"
+            id: id_total_vendas
+            markup: True
+        ScrollView:
+            pos_hint: {"right": 1, "top": 0.75}
+            size_hint: 1, 0.63
+            GridLayout:
+                cols: 1
+                id: lista_vendas
+
+                size_hint_y: None
+                height: self.minimum_height
+                row_default_heght: "90dp"
+                row_force_default: True
+
+
+    # 3 botões homepage
+    GridLayout:
+        rows: 1
+        pos_hint: {"right": 1, "top": 0.12}
+        size_hint: 1, 0.12
+        canvas:
+            Color:
+                rgb: utils.get_color_from_hex("#F0A010")
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        ImageButton:
+            source: "icones/add.png"
+            bold: True
+            on_release: app.mudar_tela("addvendaspage")
+        ImageButton:
+            source: "icones/salesman.png"
+            bold: True
+            on_release: app.mudar_tela("listarvendedorespage")
+        ImageButton:
+            source: "icones/settings.png"
+            bold: True
+            on_release: app.mudar_tela("ajustespage")

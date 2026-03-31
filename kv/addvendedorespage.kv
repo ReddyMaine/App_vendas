@@ -1,0 +1,18 @@
+<AddVendedoresPage>:
+    # botao voltar
+    FloatLayout:
+        pos_hint: {"right": 1, "top": 0.12}
+        size_hint: 1, 0.12
+        canvas:
+            Color:
+                rgb: utils.get_color_from_hex("#F0A010")
+            Rectangle:
+                size: self.size
+                pos: self.pos
+        ImageButton:
+            source: "icones/voltar.png"
+            pos_hint: {"right": 0.2, "top": 0.9}
+            size_hint: 0.2, 0.9
+            text: "Voltar para a tela inicial"
+            bold: True
+            on_release: app.mudar_tela("ajustespage")
